@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Question Bank</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #172033;
+      background: #f5f7fb;
+    }
+    main { width: 100%; max-width: 520px; text-align: center; }
+    h1 { margin: 0 0 10px; font-size: clamp(27px, 5vw, 36px); }
+    p { margin: 0 0 26px; color: #667085; line-height: 1.55; }
+    .question-bank {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      width: 100%;
+      padding: 23px 25px;
+      border: 1px solid #dfe6f0;
+      border-radius: 16px;
+      background: #fff;
+      color: #172033;
+      text-align: left;
+      text-decoration: none;
+      box-shadow: 0 5px 18px rgba(25, 45, 80, .05);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .question-bank:hover {
+      transform: translateY(-3px);
+      border-color: #9bb8f5;
+      box-shadow: 0 12px 28px rgba(25, 45, 80, .1);
+    }
+    .question-bank:focus-visible {
+      outline: 3px solid #8bb2ff;
+      outline-offset: 4px;
+    }
+    .label { display: block; font-size: 20px; font-weight: 700; margin-bottom: 7px; }
+    .details { display: block; font-size: 14px; color: #667085; }
+    .arrow { flex: 0 0 auto; color: #3568d4; font-size: 25px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SSC</h1>
+    <p>Choose the question bank to practise SSC questions.</p>
+    <a class="question-bank"
+       href="https://spontaneous-klepon-6fab8b.netlify.app/"
+       target="_blank" rel="noopener noreferrer">
+      <span>
+        <span class="label">SSC Question Bank</span>
+        <span class="details">MCQ · CQ · SQ — Board Questions</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </main>
+</body>
+</html>
