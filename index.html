@@ -1,67 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Question Bank</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: Arial, Helvetica, sans-serif;
-      color: #172033;
-      background: #f5f7fb;
-    }
-    main { width: 100%; max-width: 520px; text-align: center; }
-    h1 { margin: 0 0 10px; font-size: clamp(27px, 5vw, 36px); }
-    p { margin: 0 0 26px; color: #667085; line-height: 1.55; }
-    .question-bank {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      width: 100%;
-      padding: 23px 25px;
-      border: 1px solid #dfe6f0;
-      border-radius: 16px;
-      background: #fff;
-      color: #172033;
-      text-align: left;
-      text-decoration: none;
-      box-shadow: 0 5px 18px rgba(25, 45, 80, .05);
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-    .question-bank:hover {
-      transform: translateY(-3px);
-      border-color: #9bb8f5;
-      box-shadow: 0 12px 28px rgba(25, 45, 80, .1);
-    }
-    .question-bank:focus-visible {
-      outline: 3px solid #8bb2ff;
-      outline-offset: 4px;
-    }
-    .label { display: block; font-size: 20px; font-weight: 700; margin-bottom: 7px; }
-    .details { display: block; font-size: 14px; color: #667085; }
-    .arrow { flex: 0 0 auto; color: #3568d4; font-size: 25px; font-weight: 700; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Protected document</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:#10233f;color:#fff;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  #viewer,#gate,#shield,#mark{position:fixed;inset:0}
+  #viewer{background:#fff;visibility:hidden}
+  #viewer iframe{width:100%;height:100%;border:0}
+  /* Covers Drive's "open in new window" button */
+  #blocker{position:absolute;top:0;right:0;width:90px;height:70px;background:transparent;z-index:2}
+  #mark{pointer-events:none;display:none;z-index:3;opacity:.13}
+  #gate{display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px;z-index:5}
+  #gate h1{font-size:clamp(1.6rem,5vw,2.6rem)}
+  #gate p{max-width:46ch;line-height:1.6;color:#c5d3ea}
+  #msg{color:#ffb4a8;font-weight:600}
+  button{font:inherit;font-weight:700;padding:14px 30px;border:0;border-radius:6px;background:#ffd166;color:#10233f;cursor:pointer}
+  button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  #shield{display:none;background:#10233f;z-index:10;place-content:center;text-align:center;padding:24px}
+  @media print{body *{display:none!important}body::after{content:"Printing is disabled."}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>SSC</h1>
-    <p>Choose the question bank to practise SSC questions.</p>
-    <a class="question-bank"
-       href="https://spontaneous-klepon-6fab8b.netlify.app/"
-       target="_blank" rel="noopener noreferrer">
-      <span>
-        <span class="label">SSC Question Bank</span>
-        <span class="details">MCQ · CQ · SQ — Board Questions</span>
-      </span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-  </main>
+  <div id="viewer"><div id="blocker"></div></div>
+  <div id="mark"></div>
+
+  <div id="gate">
+    <h1>This document is locked</h1>
+    <p id="msg" role="alert">Error: full screen is required to view this file.</p>
+    <p>Select the button to open it. Leaving full screen locks it again.</p>
+    <button id="btn" type="button">View in full screen</button>
+  </div>
+
+  <div id="shield">Content hidden. Click here to return.</div>
+
+<noscript>JavaScript is required to view this document.</noscript>
+
+<script>
+(() => {
+  "use strict";
+  const FILE_ID = "1J92YyU2WNj3lqLScnu025eQ6kbjda8rt";
+  const $ = id => document.getElementById(id);
+  const viewer = $("viewer"), gate = $("gate"), shield = $("shield"), mark = $("mark");
+  const root = document.documentElement;
+  const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  let frame = null;
+
+  // Refuse to run inside someone else's frame
+  if (window.top !== window.self) { document.body.textContent = "Embedding is not allowed."; return; }
+
+  function loadPdf() {
+    if (frame) return;
+    frame = document.createElement("iframe");
+    // No allow-popups and no allow-downloads: Drive cannot open a new tab or save the file
+    frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
+    frame.setAttribute("referrerpolicy", "no-referrer");
+    frame.title = "Protected PDF";
+    frame.src = "https://drive.google.com/file/d/" + FILE_ID + "/preview";
+    viewer.prepend(frame);
+  }
+
+  function sync() {
+    const open = isFull();
+    if (open) loadPdf();
+    viewer.style.visibility = open ? "visible" : "hidden";
+    mark.style.display = open ? "block" : "none";
+    gate.style.display = open ? "none" : "grid";
+    if (!open) shield.style.display = "none";
+  }
+
+  async function enterFull() {
+    const request = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (!request) {
+      $("msg").textContent = "Error: this browser does not support full screen. Use a computer or Android phone.";
+      return;
+    }
+    try { await request.call(root); } catch (e) { /* needs a click; the gate stays */ }
+  }
+
+  $("btn").addEventListener("click", enterFull);
+  document.addEventListener("fullscreenchange", sync);
+  document.addEventListener("webkitfullscreenchange", sync);
+
+  // Watermark with the time of viewing, so leaked screenshots can be traced to a session
+  const stamp = "Confidential " + new Date().toLocaleString();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="220"><text x="20" y="130" transform="rotate(-25 170 110)" font-family="sans-serif" font-size="15" fill="#000">${stamp}</text></svg>`;
+  mark.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+
+  // Hide content when the window loses focus (snipping tools, app switching)
+  const hide = () => { if (isFull()) shield.style.display = "grid"; };
+  const show = () => { shield.style.display = "none"; };
+  setInterval(() => { if (!document.hasFocus() || document.hidden) hide(); }, 200);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) hide(); });
+  shield.addEventListener("click", () => { window.focus(); show(); });
+
+  // Block right-click, copy, drag and selection on this page
+  ["contextmenu","copy","cut","dragstart","selectstart"].forEach(type =>
+    document.addEventListener(type, e => e.preventDefault()));
+
+  // Block common shortcuts
+  document.addEventListener("keydown", e => {
+    const k = e.key.toLowerCase();
+    const mod = e.ctrlKey || e.metaKey;
+    if (k === "printscreen" || k === "meta") hide();
+    if (k === "f12" || (mod && ["s","p","c","u","a","x"].includes(k)) ||
+        (mod && (e.shiftKey || e.altKey) && ["i","j","c"].includes(k))) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  // Best effort: overwrite the clipboard after PrintScreen
+  document.addEventListener("keyup", e => {
+    if (e.key === "PrintScreen") {
+      hide();
+      navigator.clipboard?.writeText("Screenshots are not allowed.").catch(() => {});
+    }
+  });
+
+  sync();
+  enterFull(); // browsers normally refuse this until the visitor clicks
+})();
+</script>
 </body>
 </html>
